@@ -41,6 +41,15 @@ sealed partial class VentanaPrincipal : Window
         Closing += (_, e) => { if (saliendo || Datos.PrimeraVez) return; e.Cancel = true; WindowState = WindowState.Minimized; };
         Application.Current.SessionEnding += (_, _) => saliendo = true;
 
+        // Si la ventana crece (al abrir las opciones o con un aviso), se corre para quedar entera en la pantalla.
+        SizeChanged += (_, _) =>
+        {
+            if (WindowState != WindowState.Normal || !IsLoaded) return;
+            var area = SystemParameters.WorkArea;
+            Left = Math.Max(area.Left, Math.Min(Left, area.Right - ActualWidth));
+            Top = Math.Max(area.Top, Math.Min(Top, area.Bottom - ActualHeight));
+        };
+
         double escala = 1;
         Loaded += (_, _) => escala = VisualTreeHelper.GetDpi(this).DpiScaleX;
         grabadora.Metadatos = () => Datos.Metadatos(escala);
@@ -168,12 +177,9 @@ sealed partial class VentanaPrincipal : Window
         PintarOpciones();
         var opciones = new StackPanel { Visibility = Visibility.Collapsed, Margin = new Thickness(0, 8, 0, 0) };
         foreach (var o in new[] { observar, ajuste, inicio, borrar, cerrar, desinstalar }) opciones.Children.Add(o.Boton);
-        Estilo.Fila? mas = null;
-        mas = new Estilo.Fila(Estilo.Ajustes, "Más opciones", "", () =>
-        {
-            bool abrir = opciones.Visibility != Visibility.Visible;
-            opciones.Visibility = abrir ? Visibility.Visible : Visibility.Collapsed;
-        }, chica);
+        FrameworkElement cajaOpciones = opciones;
+        var mas = new Estilo.Fila(Estilo.Ajustes, "Más opciones", "", () =>
+            cajaOpciones.Visibility = cajaOpciones.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible, chica);
         mas.Boton.MinHeight = 64;
 
         // Encabezado: logo, nombre y versión (una foto de la ventana dice qué versión tiene).
@@ -195,7 +201,8 @@ sealed partial class VentanaPrincipal : Window
         izquierda.Children.Add(cartel);
         izquierda.Children.Add(aviso);
         var masYOpciones = new StackPanel();
-        masYOpciones.Children.Add(mas.Boton); masYOpciones.Children.Add(opciones);
+        masYOpciones.Children.Add(mas.Boton);
+        if (hayAcciones) masYOpciones.Children.Add(opciones);
         mas.Boton.Margin = new Thickness(0, 0, 0, 0);
         izquierda.Children.Add(Estilo.Tarjeta_(masYOpciones, new Thickness(16)));
         var derecha = Estilo.Tarjeta_(acciones, new Thickness(20, 22, 20, 10));
@@ -208,6 +215,17 @@ sealed partial class VentanaPrincipal : Window
         Grid.SetColumn(derecha, 2);
         columnas.Children.Add(izquierda);
         if (hayAcciones) columnas.Children.Add(derecha);
+        else
+        {
+            // Sin segunda columna, las opciones se abren al costado: abajo se irían de la pantalla.
+            opciones.Visibility = Visibility.Visible;
+            opciones.Margin = new Thickness(0);
+            var caja = Estilo.Tarjeta_(opciones, new Thickness(16, 16, 16, 6));
+            caja.Width = ancho; caja.Margin = new Thickness(24, 0, 0, 0); caja.VerticalAlignment = VerticalAlignment.Top; caja.Visibility = Visibility.Collapsed;
+            Grid.SetColumn(caja, 2);
+            columnas.Children.Add(caja);
+            cajaOpciones = caja;
+        }
 
         var panel = new StackPanel { Margin = new Thickness(32, 26, 32, 26) };
         panel.Children.Add(encabezado);
