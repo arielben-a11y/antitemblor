@@ -7,6 +7,7 @@ $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; $fallas = 0
 
 function Ver($que, $bien) { if ($bien) { "BIEN   $que" } else { "FALLA  $que"; $script:fallas++ } }
 function Mouse { (Get-ItemProperty 'HKCU:\Control Panel\Mouse' | ForEach-Object { "$($_.MouseSpeed),$($_.MouseThreshold1),$($_.MouseThreshold2)" }) + '/' + [System.Windows.Forms.SystemInformation]::DragSize.Width }
+function Arranca { [bool](Get-ItemProperty $run -ErrorAction SilentlyContinue).Antitemblor }
 function Corriendo { [bool](Get-Process Antitemblor -ErrorAction SilentlyContinue) }
 function Foto($nombre) {
   $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
@@ -40,9 +41,9 @@ try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { "sin cambi
 $antes = Mouse
 Start-Process $Exe; Start-Sleep 10; Foto bienvenida
 Ver 'antes de Empezar no cambia el mouse de Windows' ((Mouse) -eq $antes)
-Ver 'antes de Empezar no se configura para arrancar con Windows' (-not (Get-ItemProperty $run).Antitemblor)
+Ver 'antes de Empezar no se configura para arrancar con Windows' (-not (Arranca))
 Tocar NameProperty 'Empezar'; Start-Sleep 3; Foto principal
-Ver 'Empezar lo deja instalado y arrancando con Windows' ((Test-Path "$programa\Antitemblor.exe") -and (Get-ItemProperty $run).Antitemblor)
+Ver 'Empezar lo deja instalado y arrancando con Windows' ((Test-Path "$programa\Antitemblor.exe") -and (Arranca))
 Ver 'Empezar ajusta el mouse de Windows' ((Mouse) -ne $antes)
 Tocar NameProperty 'Más opciones'; Foto opciones
 Tocar NameProperty 'Cerrar el programa'; Tocar AutomationIdProperty $si; Start-Sleep 3
@@ -51,6 +52,6 @@ Start-Process "$programa\Antitemblor.exe"; Start-Sleep 4
 Tocar NameProperty 'Más opciones'; Tocar NameProperty 'Desinstalar'; Tocar AutomationIdProperty $si; Start-Sleep 12
 Ver 'Desinstalar borra el programa' (-not (Corriendo) -and -not (Test-Path $programa))
 Ver 'Desinstalar borra los datos' (-not (Test-Path $datos))
-Ver 'Desinstalar saca el arranque y los accesos directos' (-not (Get-ItemProperty $run).Antitemblor -and -not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Antitemblor.lnk"))
+Ver 'Desinstalar saca el arranque y los accesos directos' (-not (Arranca) -and -not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Antitemblor.lnk"))
 Ver "Desinstalar deja el mouse como estaba ($antes)" ((Mouse) -eq $antes)
 if ($fallas) { throw "Fallaron $fallas" }
