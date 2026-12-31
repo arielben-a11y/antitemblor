@@ -32,7 +32,18 @@ function Tocar($propiedad, $valor) {
   }
   throw "No encontré el botón: $valor"
 }
-$si = '6' # botón "Sí" de un cuadro de Windows, en cualquier idioma
+Add-Type -Namespace W -Name U -MemberDefinition @'
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern System.IntPtr FindWindow(string clase, string titulo);
+[DllImport("user32.dll")] public static extern bool PostMessage(System.IntPtr h, uint m, System.IntPtr w, System.IntPtr l);
+'@
+function ResponderSi($titulo) { # 6 = "Sí" en un cuadro de Windows, en cualquier idioma
+  for ($i = 0; $i -lt 20; $i++) {
+    $h = [W.U]::FindWindow('#32770', $titulo)
+    if ($h -ne [IntPtr]::Zero) { [void][W.U]::PostMessage($h, 0x111, [IntPtr]6, [IntPtr]::Zero); return }
+    Start-Sleep -Milliseconds 500
+  }
+  Foto 'sin-cuadro'; throw "No apareció el cuadro: $titulo"
+}
 
 Get-Process Antitemblor -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
 Remove-Item $datos, $programa -Recurse -Force -ErrorAction SilentlyContinue
@@ -46,10 +57,10 @@ Tocar NameProperty 'Empezar'; Start-Sleep 3; Foto principal
 Ver 'Empezar lo deja instalado y arrancando con Windows' ((Test-Path "$programa\Antitemblor.exe") -and (Arranca))
 Ver 'Empezar ajusta el mouse de Windows' ((Mouse) -ne $antes)
 Tocar NameProperty 'Más opciones'; Foto opciones
-Tocar NameProperty 'Cerrar el programa'; Tocar AutomationIdProperty $si; Start-Sleep 3
+Tocar NameProperty 'Cerrar el programa'; ResponderSi 'Cerrar'; Start-Sleep 3
 Ver 'Cerrar el programa lo cierra' (-not (Corriendo))
 Start-Process "$programa\Antitemblor.exe"; Start-Sleep 4
-Tocar NameProperty 'Más opciones'; Tocar NameProperty 'Desinstalar'; Tocar AutomationIdProperty $si; Start-Sleep 12
+Tocar NameProperty 'Más opciones'; Tocar NameProperty 'Desinstalar'; ResponderSi 'Desinstalar'; Start-Sleep 12
 Ver 'Desinstalar borra el programa' (-not (Corriendo) -and -not (Test-Path $programa))
 Ver 'Desinstalar borra los datos' (-not (Test-Path $datos))
 Ver 'Desinstalar saca el arranque y los accesos directos' (-not (Arranca) -and -not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Antitemblor.lnk"))
