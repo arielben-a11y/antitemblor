@@ -179,6 +179,7 @@ static class Estilo
             Grid.SetColumn(textos, 1); Grid.SetColumn(flecha, 2);
             g.Children.Add(circulo); g.Children.Add(textos); g.Children.Add(flecha);
             Boton = Nuevo(PlantillaFila, g, accion);
+            System.Windows.Automation.AutomationProperties.SetName(Boton, titulo); // lo que dice el lector de pantalla
             Boton.Padding = new Thickness(18, 16, 22, 16);
             Boton.MinHeight = 84;
             Boton.Margin = new Thickness(0, 0, 0, 12);
@@ -216,6 +217,7 @@ static class Estilo
             Grid.SetColumn(pastilla, 1);
             g.Children.Add(texto); g.Children.Add(pastilla);
             Boton = Nuevo(PlantillaFila, g, accion);
+            System.Windows.Automation.AutomationProperties.SetName(Boton, titulo); // lo que dice el lector de pantalla
             Boton.Padding = new Thickness(20, 14, 20, 14);
             Boton.MinHeight = 64;
             Boton.Margin = new Thickness(0, 0, 0, 10);
