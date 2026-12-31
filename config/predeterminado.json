@@ -1,0 +1,80 @@
+{
+  "filtro": { "minCorteHz": 0.5, "beta": 0.02, "corteDerivadaHz": 1.0, "ventanaVelocidadMs": 250, "etapas": 2 },
+  "filtroFuertePorDefecto": { "minCorteHz": 0.3, "beta": 0.01, "corteDerivadaHz": 1.0, "ventanaVelocidadMs": 250, "etapas": 2 },
+  "calibrador": {
+    "minCorteHz": [0.15, 0.25, 0.4, 0.6, 1.0, 1.6, 2.5],
+    "beta": [0, 0.005, 0.01, 0.02, 0.04, 0.08],
+    "ventanaVelocidadMs": [0, 150, 250, 350],
+    "etapas": [1, 2, 3],
+    "corteDerivadaHz": 1.0,
+    "retrasoMaximoMs": 150,
+    "pesoRetrasoMmPorS": 3,
+    "muestrasMinimas": 300,
+    "busquedaRetrasoMs": 500,
+    "pasoRetrasoMs": 10
+  },
+  "guardia": { "reboteMs": 90, "ventanaRepeticionMs": 1200 },
+  "recalibracion": {
+    "clicsMinimos": 30,
+    "cambioMaximo": 0.05,
+    "umbralVibracionMm": 0.6,
+    "umbralCalmaMm": 0,
+    "umbralSobrepasoMm": 4,
+    "umbralBloqueos": 0.15,
+    "umbralDudosos": 0.05,
+    "minCorteHzMin": 0.1,
+    "minCorteHzMax": 3,
+    "reboteMsMin": 40,
+    "reboteMsMax": 200
+  },
+  "prueba": {
+    "reposoSeg": 10,
+    "seguirSeg": 20,
+    "velocidadPuntoMmS": 20,
+    "radioRecorridoMm": 50,
+    "graciaSeguirMs": 2000,
+    "sostenerBlancos": 3,
+    "sostenerSeg": 5,
+    "graciaSostenerMs": 1500,
+    "clicBlancos": 4,
+    "clicTiempoMaxSeg": 8,
+    "radioBlancoMm": 7,
+    "radioPuntoMm": 5,
+    "estadoTiempoMaxSeg": 30
+  },
+  "grabacion": {
+    "bufferSeg": 30,
+    "eventosPorSegundoMax": 1000,
+    "antesDelClicMs": 2000,
+    "despuesDelClicMs": 500,
+    "anduvoMalSeg": 15,
+    "vigilanteMs": 2000,
+    "latidoSeg": 60,
+    "guardarDias": 2
+  },
+  "interfaz": { "tamanoLetra": 30, "reiniciarSiVivioSeg": 60, "esperaInstanciaSeg": 10 },
+  "clicFirme": { "radioMm": 3, "margenArrastreWindowsPx": 10 },
+  "apuntar": {
+    "activo": true,
+    "filtro": { "minCorteHz": 1.0, "beta": 0.05, "corteDerivadaHz": 1.0, "ventanaVelocidadMs": 250, "etapas": 1 },
+    "radioQuietoMm": 1.0,
+    "topeMm": 6,
+    "reposoMs": 300,
+    "ajusteCadaMinutosDeUso": 25,
+    "radioQuietoMinMm": 0.6,
+    "radioQuietoMaxMm": 3
+  },
+  "recalibracionApuntar": {
+    "clicsMinimos": 100,
+    "cambioMaximo": 0.1,
+    "umbralVibracionMm": 1.15,
+    "umbralCalmaMm": 1.0,
+    "umbralSobrepasoMm": 4,
+    "umbralBloqueos": 1,
+    "umbralDudosos": 1,
+    "minCorteHzMin": 0.25,
+    "minCorteHzMax": 2,
+    "reboteMsMin": 40,
+    "reboteMsMax": 200
+  }
+}

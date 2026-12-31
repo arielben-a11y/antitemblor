@@ -1,0 +1,19 @@
+# Lista blanca: solo se publica lo que está acá. Todo lo demás (datos de salud, claves, notas) queda afuera.
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/LICENSE
+!/TERCEROS.md
+!/Antitemblor.sln
+!/config/
+!/src/
+!/tests/
+!/docs/
+bin/
+obj/
+.DS_Store
+*.pem
+*.zip
+*.csv
+*.cifrado
