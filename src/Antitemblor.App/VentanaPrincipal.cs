@@ -223,20 +223,21 @@ sealed partial class VentanaPrincipal : Window
                            "Es una herramienta de accesibilidad gratuita y sin garantía. No es un producto médico ni reemplaza a tu médico.";
             TextoDeDatos(ref datos);
             var bienvenida = new StackPanel();
-            var logoGrande = Estilo.Logo(88);
-            logoGrande.HorizontalAlignment = HorizontalAlignment.Left;
-            logoGrande.Margin = new Thickness(0, 0, 0, 20);
-            bienvenida.Children.Add(logoGrande);
-            bienvenida.Children.Add(new TextBlock { Text = "Hola", FontSize = letra * 1.5, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 12) });
+            // Todo tiene que entrar sin bajar en 1080 al 125% (unos 816 px): el botón Empezar siempre a la vista.
+            var saludo = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 16) };
+            saludo.Children.Add(Estilo.Logo(64));
+            saludo.Children.Add(new TextBlock { Text = "Hola", FontSize = letra * 1.4, FontWeight = FontWeights.Bold, Margin = new Thickness(18, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+            bienvenida.Children.Add(saludo);
             bienvenida.Children.Add(new TextBlock
             {
                 TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(0, 0, 0, 28),
-                Foreground = Estilo.Gris,
+                Margin = new Thickness(0, 0, 0, 22),
+                FontSize = chica,
+                Foreground = Estilo.Texto,
                 // Herramienta de accesibilidad: no promete efectos médicos. Dice qué hace y qué guarda.
-                Text = "Este programa te ayuda a usar el mouse.\n\n" +
-                       "Cuando apretás el botón, deja la flecha quieta para que el clic caiga donde apuntaste. " +
-                       "Al tocar Empezar se instala, se abre sola al prender la computadora y ajusta el mouse de Windows para que tolere mejor el temblor. " +
+                Text = "Este programa te ayuda a usar el mouse. Cuando apuntás, la flecha se mueve más tranquila. " +
+                       "Cuando apretás el botón, queda quieta para que el clic caiga donde apuntaste.\n\n" +
+                       "Al tocar Empezar se instala, se abre solo al prender la computadora y ajusta el mouse de Windows para que tolere mejor el temblor. " +
                        "Todo se puede sacar desde \"Más opciones\".\n\n" + datos,
             });
             bienvenida.Children.Add(Estilo.Boton("Empezar", () =>
@@ -249,8 +250,8 @@ sealed partial class VentanaPrincipal : Window
                 DespuesDeEmpezar(cfg, grabadora);
                 Avisar("Listo. Ya podés usar la computadora como siempre. Podés minimizar esta ventana.");
             }, principal: true));
-            var marco = new StackPanel { Margin = new Thickness(36, 40, 36, 40), Width = 760 };
-            marco.Children.Add(Estilo.Tarjeta_(bienvenida, new Thickness(40)));
+            var marco = new StackPanel { Margin = new Thickness(28, 24, 28, 24), Width = 760 };
+            marco.Children.Add(Estilo.Tarjeta_(bienvenida, new Thickness(32)));
             Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = marco };
         }
     }
