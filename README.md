@@ -2,7 +2,7 @@
 
 Programa gratuito para Windows que ayuda a usar el mouse cuando tiembla la mano.
 
-**[Bajar la última versión](https://github.com/arielben-a11y/antitemblor/releases/latest)** · Windows 10 y 11 de 64 bits · en español
+**[Bajar la última versión](https://github.com/arielben-a11y/antitemblor/releases/latest)** · **[Ver la demo](https://claude.ai/artifact/BLEzzD3eVXnZyomxhWCcZF)** · Windows 10 y 11 de 64 bits · en español
 
 ![La ventana de Antitemblor](docs/ventana.png)
 
